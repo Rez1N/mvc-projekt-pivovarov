@@ -41,5 +41,8 @@ Adres aplikacji: <http://localhost:8080/dentacare/>
 | `/dentacare/rejestracja` | formularz rejestracji na wizytę z walidacją (forward przy błędach) |
 | `/dentacare/potwierdzenie` | potwierdzenie rejestracji (cel redirect po poprawnym POST) |
 
+Widoki znajdują się w `src/main/webapp/WEB-INF/views/` (JSP + Expression Language),
+wspólny nagłówek i stopka – w `WEB-INF/views/fragmenty/` (dyrektywa `<%@ include %>`).
+
 Cykl życia servletu (`init()` / `destroy()`) jest logowany przez `RejestracjaServlet`
 do logów Tomcata (`logs/localhost.<data>.log`).

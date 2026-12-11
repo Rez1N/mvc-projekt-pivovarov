@@ -15,12 +15,14 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Rejestracja pacjenta na wizytę.
- * GET  /rejestracja – przekazuje (forward) żądanie do servletu wyświetlającego formularz,
+ * GET  /rejestracja – przekazuje (forward) żądanie do widoku formularza,
  * POST /rejestracja – waliduje dane; przy błędach forward z komunikatami,
  *                     przy sukcesie zapis w sesji i przekierowanie (redirect) na potwierdzenie.
  */
 @WebServlet("/rejestracja")
 public class RejestracjaServlet extends HttpServlet {
+
+    private static final String WIDOK = "/WEB-INF/views/rejestracja.jsp";
 
     private final AtomicInteger licznikZadan = new AtomicInteger();
 
@@ -39,7 +41,7 @@ public class RejestracjaServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         licznikZadan.incrementAndGet();
-        req.getRequestDispatcher("/rejestracja-formularz").forward(req, resp);
+        req.getRequestDispatcher(WIDOK).forward(req, resp);
     }
 
     @Override
@@ -73,7 +75,7 @@ public class RejestracjaServlet extends HttpServlet {
         if (!bledy.isEmpty()) {
             // forward: ten sam request (z wpisanymi danymi i błędami) trafia do formularza
             req.setAttribute("bledy", bledy);
-            req.getRequestDispatcher("/rejestracja-formularz").forward(req, resp);
+            req.getRequestDispatcher(WIDOK).forward(req, resp);
             return;
         }
 
