@@ -11,10 +11,15 @@ Projekt zaliczeniowy z przedmiotu **Programowanie aplikacji internetowych MVC** 
 mvc-projekt-pivovarov/
 ├── czesc1-servlet-jsp/   projekt Maven (war) – Servlet + JSP + JSTL, Tomcat
 ├── czesc2-spring-boot/   projekt Spring Boot + Thymeleaf (od etapu 6)
-├── docs/                 dokumentacja (DOCX + PDF) i zrzuty ekranu – w wersji końcowej
+├── docs/                 dokumentacja (DOCX + PDF), zrzuty ekranu (zrzuty/), diagram (build/)
 ├── .gitignore
 └── README.md
 ```
+
+## Dokumentacja
+
+- [docs/Pivovarov_Danylo_dokumentacja.pdf](docs/Pivovarov_Danylo_dokumentacja.pdf) (wersja edytowalna: `.docx`)
+- zrzuty ekranu obu części: [docs/zrzuty](docs/zrzuty)
 
 ## Funkcje
 
@@ -135,4 +140,4 @@ mvn test
 | `etap-07` | warstwy controller/service/repository/model, DI przez konstruktor, układ Thymeleaf |
 | `etap-08` | CRUD, Bean Validation, PRG, wyszukiwanie, sortowanie, stronicowanie |
 | `etap-09` | strony błędów, `@ControllerAdvice`, testy, README |
-| `v1.0-final` | wersja końcowa z dokumentacją (w przygotowaniu) |
+| `v1.0-final` | wersja końcowa: nowy wygląd, dokumentacja i zrzuty ekranu |
