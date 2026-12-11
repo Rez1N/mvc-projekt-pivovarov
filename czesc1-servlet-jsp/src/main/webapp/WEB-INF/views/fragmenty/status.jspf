@@ -1,0 +1,6 @@
+<%-- Etykieta statusu wizyty; oczekuje zmiennej "s" (StatusWizyty) ustawionej przez <c:set> --%>
+<c:choose>
+    <c:when test="${s == 'ZAPLANOWANA'}"><span class="status plan">${s.etykieta}</span></c:when>
+    <c:when test="${s == 'ZAKONCZONA'}"><span class="status koniec">${s.etykieta}</span></c:when>
+    <c:otherwise><span class="status odwolana">${s.etykieta}</span></c:otherwise>
+</c:choose>

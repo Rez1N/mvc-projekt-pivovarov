@@ -3,23 +3,33 @@
 <head><title>Wizyta – DentaCare</title></head>
 <body>
 <main>
-    <h1>Wizyta nr <span th:text="${wizyta.id}">1</span></h1>
-    <dl>
-        <dt>Pacjent</dt><dd th:text="${wizyta.pacjent}">pacjent</dd>
-        <dt>Telefon</dt><dd th:text="${wizyta.telefon}">telefon</dd>
-        <dt>Termin</dt><dd th:text="|${wizyta.data}, godz. ${wizyta.godzina}|">termin</dd>
-        <dt>Zabieg</dt><dd th:text="${wizyta.zabieg}">zabieg</dd>
-        <dt>Status</dt><dd th:text="${wizyta.status.etykieta}">status</dd>
-        <dt>Dentysta</dt>
-        <dd><a th:href="@{/dentysci/{id}(id=${wizyta.dentysta.id})}" th:text="${wizyta.dentysta.pelneImie}">dentysta</a>
-            (gabinet <span th:text="${wizyta.dentysta.gabinet}">101</span>)</dd>
-    </dl>
-    <a class="przycisk" th:href="@{/wizyty/{id}/edytuj(id=${wizyta.id})}">Edytuj</a>
-    <form method="post" th:action="@{/wizyty/{id}/usun(id=${wizyta.id})}" style="display:inline"
-          onsubmit="return confirm('Czy na pewno usunąć tę wizytę?');">
-        <button type="submit" class="przycisk usun">Usuń</button>
-    </form>
-    <a class="przycisk drugi" th:href="@{/wizyty}">Wróć do listy</a>
+    <div class="naglowek-strony">
+        <div>
+            <h1>Wizyta nr <span th:text="${wizyta.id}">1</span></h1>
+            <p class="podtytul" th:text="|${wizyta.dataTekst}, godz. ${wizyta.godzina}|">termin</p>
+        </div>
+        <span class="status" th:classappend="${wizyta.status.name() == 'ZAPLANOWANA'} ? 'plan' : (${wizyta.status.name() == 'ZAKONCZONA'} ? 'koniec' : 'odwolana')"
+              th:text="${wizyta.status.etykieta}">status</span>
+    </div>
+    <div class="karta">
+        <dl>
+            <dt>Pacjent</dt><dd th:text="${wizyta.pacjent}">pacjent</dd>
+            <dt>Telefon</dt><dd th:text="${wizyta.telefon}">telefon</dd>
+            <dt>Termin</dt><dd th:text="|${wizyta.dataTekst}, godz. ${wizyta.godzina}|">termin</dd>
+            <dt>Zabieg</dt><dd th:text="${wizyta.zabieg}">zabieg</dd>
+            <dt>Dentysta</dt>
+            <dd><a th:href="@{/dentysci/{id}(id=${wizyta.dentysta.id})}" th:text="${wizyta.dentysta.pelneImie}">dentysta</a>
+                <span class="male" th:text="|· gabinet ${wizyta.dentysta.gabinet}|">gabinet</span></dd>
+        </dl>
+        <div class="przyciski">
+            <a class="przycisk" th:href="@{/wizyty/{id}/edytuj(id=${wizyta.id})}">Edytuj</a>
+            <form method="post" th:action="@{/wizyty/{id}/usun(id=${wizyta.id})}"
+                  onsubmit="return confirm('Czy na pewno usunąć tę wizytę?');">
+                <button type="submit" class="przycisk usun">Usuń</button>
+            </form>
+            <a class="przycisk drugi" th:href="@{/wizyty}">← Wróć do listy</a>
+        </div>
+    </div>
 </main>
 </body>
 </html>

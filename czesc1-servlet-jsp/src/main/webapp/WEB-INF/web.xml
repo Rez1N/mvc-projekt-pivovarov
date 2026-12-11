@@ -20,6 +20,12 @@
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
+    <!-- własna strona błędu 404 w układzie aplikacji -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/bledy/404.jsp</location>
+    </error-page>
+
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>

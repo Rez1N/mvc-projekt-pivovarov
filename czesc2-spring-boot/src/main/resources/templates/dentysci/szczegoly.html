@@ -3,26 +3,35 @@
 <head><title>Dentysta – DentaCare</title></head>
 <body>
 <main>
-    <h1 th:text="${dentysta.pelneImie}">dentysta</h1>
-    <dl>
-        <dt>Specjalizacja</dt><dd th:text="${dentysta.specjalizacja}">specjalizacja</dd>
-        <dt>Gabinet</dt><dd th:text="${dentysta.gabinet}">101</dd>
-    </dl>
-    <h2>Wizyty dentysty</h2>
-    <p th:if="${#lists.isEmpty(wizyty)}">Dentysta nie ma jeszcze żadnych wizyt.</p>
-    <table th:unless="${#lists.isEmpty(wizyty)}">
-        <thead><tr><th>Data</th><th>Godzina</th><th>Pacjent</th><th>Zabieg</th><th>Status</th></tr></thead>
-        <tbody>
-        <tr th:each="w : ${wizyty}">
-            <td th:text="${w.data}">data</td>
-            <td th:text="${w.godzina}">godzina</td>
-            <td><a th:href="@{/wizyty/{id}(id=${w.id})}" th:text="${w.pacjent}">pacjent</a></td>
-            <td th:text="${w.zabieg}">zabieg</td>
-            <td th:text="${w.status.etykieta}">status</td>
-        </tr>
-        </tbody>
-    </table>
-    <p><a class="przycisk drugi" th:href="@{/dentysci}">Wróć do listy</a></p>
+    <div class="naglowek-strony">
+        <div class="osoba">
+            <span class="awatar duzy" th:text="${dentysta.inicjaly}">AN</span>
+            <div>
+                <h1 th:text="${dentysta.pelneImie}">dentysta</h1>
+                <p class="podtytul" th:text="|${dentysta.specjalizacja} · gabinet ${dentysta.gabinet}|">specjalizacja</p>
+            </div>
+        </div>
+        <a class="przycisk drugi" th:href="@{/dentysci}">← Wszyscy dentyści</a>
+    </div>
+    <div class="karta">
+        <h2>Wizyty dentysty</h2>
+        <p th:if="${#lists.isEmpty(wizyty)}">Dentysta nie ma jeszcze żadnych wizyt.</p>
+        <div class="tabela" th:unless="${#lists.isEmpty(wizyty)}">
+            <table>
+                <thead><tr><th>Termin</th><th>Pacjent</th><th>Zabieg</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="w : ${wizyty}">
+                    <td class="nowrap"><strong th:text="${w.dataTekst}">data</strong>
+                        <span class="drugi-wiersz" th:text="|godz. ${w.godzina}|">godzina</span></td>
+                    <td><a th:href="@{/wizyty/{id}(id=${w.id})}" th:text="${w.pacjent}">pacjent</a></td>
+                    <td th:text="${w.zabieg}">zabieg</td>
+                    <td><span class="status" th:classappend="${w.status.name() == 'ZAPLANOWANA'} ? 'plan' : (${w.status.name() == 'ZAKONCZONA'} ? 'koniec' : 'odwolana')"
+                              th:text="${w.status.etykieta}">status</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </main>
 </body>
 </html>

@@ -4,10 +4,16 @@
 <head><title>Nie znaleziono – DentaCare</title></head>
 <body>
 <main>
-    <h1>404 – nie znaleziono</h1>
-    <p>Strona o tym adresie nie istnieje.</p>
-    <p>Adres: <code th:text="${path}">/</code></p>
-    <p><a class="przycisk" th:href="@{/wizyty}">Lista wizyt</a> <a class="przycisk drugi" th:href="@{/}">Strona główna</a></p>
+    <div class="karta strona-bledu">
+        <div class="kod">404</div>
+        <h1>Nie znaleziono</h1>
+        <p>Strona o tym adresie nie istnieje.</p>
+        <p>Adres: <code th:text="${path}">/</code></p>
+        <div class="przyciski">
+            <a class="przycisk" th:href="@{/wizyty}">Lista wizyt</a>
+            <a class="przycisk drugi" th:href="@{/}">Strona główna</a>
+        </div>
+    </div>
 </main>
 </body>
 </html>

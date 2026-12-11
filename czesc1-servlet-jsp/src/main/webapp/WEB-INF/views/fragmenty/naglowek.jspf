@@ -4,16 +4,17 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DentaCare</title>
     <link rel="stylesheet" href="<c:url value='/css/style.css'/>">
 </head>
 <body>
 <header>
-    <a class="logo" href="<c:url value='/'/>">DentaCare</a>
+    <a class="logo" href="<c:url value='/'/>">Denta<span>Care</span></a>
     <nav>
         <a href="<c:url value='/wizyty'/>">Wizyty</a>
-        <a href="<c:url value='/wizyty/nowa'/>">Nowa wizyta</a>
         <a href="<c:url value='/dentysci'/>">Dentyści</a>
+        <a class="akcja" href="<c:url value='/wizyty/nowa'/>">+ Nowa wizyta</a>
     </nav>
 </header>
 <main>

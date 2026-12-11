@@ -110,4 +110,9 @@ public class Wizyta {
     public void setDentysta(Dentysta dentysta) {
         this.dentysta = dentysta;
     }
+
+    /** Data w formacie używanym w Polsce (dd.MM.yyyy) – do wyświetlania w widokach. */
+    public String getDataTekst() {
+        return data == null ? "" : data.format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+    }
 }

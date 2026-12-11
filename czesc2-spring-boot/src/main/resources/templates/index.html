@@ -3,13 +3,32 @@
 <head><title>DentaCare</title></head>
 <body>
 <main>
-    <h1>DentaCare</h1>
-    <p>System obsługi wizyt w przychodni stomatologicznej – wersja Spring Boot + Thymeleaf.</p>
-    <p>Strona wygenerowana przez kontroler o <span th:text="${czas}">00:00</span>.</p>
-    <p>
-        <a class="przycisk" th:href="@{/wizyty}">Przeglądaj wizyty</a>
-        <a class="przycisk drugi" th:href="@{/dentysci}">Dentyści</a>
-    </p>
+    <section class="powitanie">
+        <h1>Przychodnia DentaCare</h1>
+        <p>Terminarz wizyt w jednym miejscu: rejestracja pacjentów, grafik dentystów i statusy wizyt.</p>
+        <div class="przyciski">
+            <a class="przycisk" th:href="@{/wizyty/nowa}">Zarejestruj wizytę</a>
+            <a class="przycisk drugi" th:href="@{/wizyty}">Przeglądaj wizyty</a>
+        </div>
+    </section>
+    <section class="funkcje">
+        <a class="kafelek" th:href="@{/wizyty}">
+            <span class="ikona">📅</span>
+            <h2>Wizyty</h2>
+            <p>Wyszukiwanie po pacjencie i zabiegu, filtry, sortowanie i stronicowanie.</p>
+        </a>
+        <a class="kafelek" th:href="@{/dentysci}">
+            <span class="ikona">🦷</span>
+            <h2>Dentyści</h2>
+            <p>Specjalizacje, gabinety i terminarz każdego lekarza.</p>
+        </a>
+        <a class="kafelek" th:href="@{/wizyty/nowa}">
+            <span class="ikona">➕</span>
+            <h2>Nowa wizyta</h2>
+            <p>Formularz z walidacją danych pacjenta, terminu i godzin pracy przychodni.</p>
+        </a>
+    </section>
+    <p class="male">Wersja Spring Boot + Thymeleaf · strona wygenerowana o <span th:text="${czas}">00:00</span></p>
 </main>
 </body>
 </html>

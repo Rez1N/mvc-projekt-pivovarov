@@ -67,4 +67,9 @@ public class Dentysta {
     public void setGabinet(int gabinet) {
         this.gabinet = gabinet;
     }
+
+    /** Inicjały do awatara na liście dentystów, np. "AN". */
+    public String getInicjaly() {
+        return (imie.isEmpty() ? "" : imie.substring(0, 1)) + (nazwisko.isEmpty() ? "" : nazwisko.substring(0, 1));
+    }
 }

@@ -3,69 +3,81 @@
 <head><title>Wizyty – DentaCare</title></head>
 <body>
 <main>
-    <h1>Wizyty</h1>
+    <div class="naglowek-strony">
+        <div>
+            <h1>Wizyty</h1>
+            <p class="podtytul">Terminarz wszystkich wizyt w przychodni</p>
+        </div>
+        <a class="przycisk" th:href="@{/wizyty/nowa}">+ Dodaj wizytę</a>
+    </div>
 
-    <form class="filtr" method="get" th:action="@{/wizyty}">
-        <div>
-            <label for="q">Pacjent lub zabieg</label>
-            <input id="q" type="text" name="q" th:value="${param.q}" placeholder="np. Kowalski">
-        </div>
-        <div>
-            <label for="dentystaId">Dentysta</label>
-            <select id="dentystaId" name="dentystaId">
-                <option value="">wszyscy</option>
-                <option th:each="d : ${dentysci}" th:value="${d.id}" th:text="${d.pelneImie}"
-                        th:selected="${param.dentystaId != null and #strings.equals(param.dentystaId, d.id)}">dentysta</option>
-            </select>
-        </div>
-        <div>
-            <label for="status">Status</label>
-            <select id="status" name="status">
-                <option value="">wszystkie</option>
-                <option th:each="s : ${statusy}" th:value="${s}" th:text="${s.etykieta}"
-                        th:selected="${param.status != null and #strings.equals(param.status, s.name())}">status</option>
-            </select>
-        </div>
-        <div>
-            <label for="sort">Sortuj wg</label>
-            <select id="sort" name="sort">
-                <option th:each="o : ${sortowania}" th:value="${o}" th:text="${o.etykieta}" th:selected="${o == sort}">termin</option>
-            </select>
-        </div>
-        <div>
-            <button type="submit">Szukaj</button>
-            <a class="przycisk drugi" th:href="@{/wizyty}">Wyczyść</a>
-        </div>
-    </form>
+    <div class="karta">
+        <form class="filtr" method="get" th:action="@{/wizyty}">
+            <div>
+                <label for="q">Pacjent lub zabieg</label>
+                <input id="q" type="text" name="q" th:value="${param.q}" placeholder="np. Kowalski">
+            </div>
+            <div>
+                <label for="dentystaId">Dentysta</label>
+                <select id="dentystaId" name="dentystaId">
+                    <option value="">wszyscy</option>
+                    <option th:each="d : ${dentysci}" th:value="${d.id}" th:text="${d.pelneImie}"
+                            th:selected="${param.dentystaId != null and #strings.equals(param.dentystaId, d.id)}">dentysta</option>
+                </select>
+            </div>
+            <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="">wszystkie</option>
+                    <option th:each="s : ${statusy}" th:value="${s}" th:text="${s.etykieta}"
+                            th:selected="${param.status != null and #strings.equals(param.status, s.name())}">status</option>
+                </select>
+            </div>
+            <div>
+                <label for="sort">Sortuj wg</label>
+                <select id="sort" name="sort">
+                    <option th:each="o : ${sortowania}" th:value="${o}" th:text="${o.etykieta}" th:selected="${o == sort}">termin</option>
+                </select>
+            </div>
+            <div class="przyciski">
+                <button type="submit">Szukaj</button>
+                <a class="przycisk drugi" th:href="@{/wizyty}">Wyczyść</a>
+            </div>
+        </form>
 
-    <p th:if="${#lists.isEmpty(strona.elementy)}">Brak wizyt spełniających kryteria wyszukiwania.</p>
-    <table th:unless="${#lists.isEmpty(strona.elementy)}">
-        <thead>
-        <tr><th>Data</th><th>Godzina</th><th>Pacjent</th><th>Zabieg</th><th>Dentysta</th><th>Status</th><th></th></tr>
-        </thead>
-        <tbody>
-        <tr th:each="w : ${strona.elementy}">
-            <td th:text="${w.data}">data</td>
-            <td th:text="${w.godzina}">godzina</td>
-            <td th:text="${w.pacjent}">pacjent</td>
-            <td th:text="${w.zabieg}">zabieg</td>
-            <td th:text="${w.dentysta.pelneImie}">dentysta</td>
-            <td><span class="status" th:classappend="${w.status.name() == 'ZAPLANOWANA'} ? 'plan' : (${w.status.name() == 'ZAKONCZONA'} ? 'koniec' : 'odwolana')"
-                      th:text="${w.status.etykieta}">status</span></td>
-            <td><a th:href="@{/wizyty/{id}(id=${w.id})}">Szczegóły</a></td>
-        </tr>
-        </tbody>
-    </table>
-    <!-- stronicowanie: linki zachowują bieżące filtry i sortowanie -->
-    <nav class="strony" th:unless="${#lists.isEmpty(strona.elementy)}">
-        <a th:if="${strona.poprzednia}"
-           th:href="@{/wizyty(q=${param.q}, dentystaId=${param.dentystaId}, status=${param.status}, sort=${sort}, strona=${strona.numer - 1})}">&laquo; Poprzednia</a>
-        <span th:text="|Strona ${strona.numer} z ${strona.liczbaStron} · wizyt: ${strona.wszystkich}|">Strona 1 z 1</span>
-        <a th:if="${strona.nastepna}"
-           th:href="@{/wizyty(q=${param.q}, dentystaId=${param.dentystaId}, status=${param.status}, sort=${sort}, strona=${strona.numer + 1})}">Następna &raquo;</a>
-    </nav>
+        <p th:if="${#lists.isEmpty(strona.elementy)}">Brak wizyt spełniających kryteria wyszukiwania.</p>
+        <div class="tabela" th:unless="${#lists.isEmpty(strona.elementy)}">
+            <table>
+                <thead>
+                <tr><th>Termin</th><th>Pacjent</th><th>Zabieg</th><th>Dentysta</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="w : ${strona.elementy}">
+                    <td class="nowrap"><strong th:text="${w.dataTekst}">12.12.2026</strong>
+                        <span class="drugi-wiersz" th:text="|godz. ${w.godzina}|">godz. 09:00</span></td>
+                    <td><strong th:text="${w.pacjent}">pacjent</strong>
+                        <span class="drugi-wiersz" th:text="|tel. ${w.telefon}|">tel.</span></td>
+                    <td th:text="${w.zabieg}">zabieg</td>
+                    <td th:text="${w.dentysta.pelneImie}">dentysta</td>
+                    <td><span class="status" th:classappend="${w.status.name() == 'ZAPLANOWANA'} ? 'plan' : (${w.status.name() == 'ZAKONCZONA'} ? 'koniec' : 'odwolana')"
+                              th:text="${w.status.etykieta}">status</span></td>
+                    <td class="nowrap"><a th:href="@{/wizyty/{id}(id=${w.id})}">Szczegóły →</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <p><a class="przycisk" th:href="@{/wizyty/nowa}">Dodaj wizytę</a></p>
+        <!-- stronicowanie: linki zachowują bieżące filtry i sortowanie -->
+        <nav class="strony" th:unless="${#lists.isEmpty(strona.elementy)}">
+            <span class="info" th:text="|Strona ${strona.numer} z ${strona.liczbaStron} · wizyt: ${strona.wszystkich}|">Strona 1 z 1</span>
+            <span class="nawigacja">
+                <a class="przycisk drugi" th:classappend="${strona.poprzednia} ? '' : 'wylaczony'"
+                   th:href="@{/wizyty(q=${param.q}, dentystaId=${param.dentystaId}, status=${param.status}, sort=${sort}, strona=${strona.numer - 1})}">← Poprzednia</a>
+                <a class="przycisk drugi" th:classappend="${strona.nastepna} ? '' : 'wylaczony'"
+                   th:href="@{/wizyty(q=${param.q}, dentystaId=${param.dentystaId}, status=${param.status}, sort=${sort}, strona=${strona.numer + 1})}">Następna →</a>
+            </span>
+        </nav>
+    </div>
 </main>
 </body>
 </html>

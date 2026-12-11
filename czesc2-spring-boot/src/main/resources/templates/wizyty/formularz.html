@@ -4,55 +4,78 @@
 <body>
 <main>
     <!-- ten sam widok służy do dodawania (brak id) i edycji (id ustawione) -->
-    <h1 th:text="${id == null} ? 'Nowa wizyta' : |Edycja wizyty nr ${id}|">Nowa wizyta</h1>
-
-    <form method="post" th:object="${wizytaForm}"
-          th:action="${id == null} ? @{/wizyty/nowa} : @{/wizyty/{id}/edytuj(id=${id})}">
-
-        <p class="blad" th:if="${#fields.hasErrors('*')}">Formularz zawiera błędy – popraw zaznaczone pola.</p>
-
-        <label for="pacjentImie">Imię pacjenta</label>
-        <input id="pacjentImie" type="text" th:field="*{pacjentImie}">
-        <span class="blad" th:if="${#fields.hasErrors('pacjentImie')}" th:errors="*{pacjentImie}">błąd</span>
-
-        <label for="pacjentNazwisko">Nazwisko pacjenta</label>
-        <input id="pacjentNazwisko" type="text" th:field="*{pacjentNazwisko}">
-        <span class="blad" th:if="${#fields.hasErrors('pacjentNazwisko')}" th:errors="*{pacjentNazwisko}">błąd</span>
-
-        <label for="telefon">Telefon (9 cyfr)</label>
-        <input id="telefon" type="text" th:field="*{telefon}">
-        <span class="blad" th:if="${#fields.hasErrors('telefon')}" th:errors="*{telefon}">błąd</span>
-
-        <label for="data">Data</label>
-        <input id="data" type="date" th:field="*{data}">
-        <span class="blad" th:if="${#fields.hasErrors('data')}" th:errors="*{data}">błąd</span>
-
-        <label for="godzina">Godzina (08:00–19:30)</label>
-        <input id="godzina" type="time" th:field="*{godzina}">
-        <span class="blad" th:if="${#fields.hasErrors('godzina')}" th:errors="*{godzina}">błąd</span>
-
-        <label for="zabieg">Zabieg</label>
-        <input id="zabieg" type="text" th:field="*{zabieg}">
-        <span class="blad" th:if="${#fields.hasErrors('zabieg')}" th:errors="*{zabieg}">błąd</span>
-
-        <label for="dentystaId">Dentysta</label>
-        <select id="dentystaId" th:field="*{dentystaId}">
-            <option value="">– wybierz –</option>
-            <option th:each="d : ${dentysci}" th:value="${d.id}" th:text="|${d.pelneImie} – ${d.specjalizacja}|">dentysta</option>
-        </select>
-        <span class="blad" th:if="${#fields.hasErrors('dentystaId')}" th:errors="*{dentystaId}">błąd</span>
-
-        <label for="status">Status</label>
-        <select id="status" th:field="*{status}">
-            <option th:each="s : ${statusy}" th:value="${s}" th:text="${s.etykieta}">status</option>
-        </select>
-        <span class="blad" th:if="${#fields.hasErrors('status')}" th:errors="*{status}">błąd</span>
-
+    <div class="naglowek-strony">
         <div>
-            <button type="submit">Zapisz</button>
-            <a class="przycisk drugi" th:href="${id == null} ? @{/wizyty} : @{/wizyty/{id}(id=${id})}">Anuluj</a>
+            <h1 th:text="${id == null} ? 'Nowa wizyta' : |Edycja wizyty nr ${id}|">Nowa wizyta</h1>
+            <p class="podtytul">Wszystkie pola są wymagane. Przychodnia przyjmuje w godz. 08:00–19:30.</p>
         </div>
-    </form>
+    </div>
+
+    <div class="karta formularz">
+        <form method="post" th:object="${wizytaForm}"
+              th:action="${id == null} ? @{/wizyty/nowa} : @{/wizyty/{id}/edytuj(id=${id})}">
+
+            <p class="blad-ogolny" th:if="${#fields.hasErrors('*')}">Formularz zawiera błędy – popraw zaznaczone pola.</p>
+
+            <h2>Pacjent</h2>
+            <div class="siatka">
+                <div class="pole" th:classappend="${#fields.hasErrors('pacjentImie')} ? 'z-bledem'">
+                    <label for="pacjentImie">Imię</label>
+                    <input id="pacjentImie" type="text" th:field="*{pacjentImie}">
+                    <span class="blad" th:if="${#fields.hasErrors('pacjentImie')}" th:text="${#fields.errors('pacjentImie')[0]}">błąd</span>
+                </div>
+                <div class="pole" th:classappend="${#fields.hasErrors('pacjentNazwisko')} ? 'z-bledem'">
+                    <label for="pacjentNazwisko">Nazwisko</label>
+                    <input id="pacjentNazwisko" type="text" th:field="*{pacjentNazwisko}">
+                    <span class="blad" th:if="${#fields.hasErrors('pacjentNazwisko')}" th:text="${#fields.errors('pacjentNazwisko')[0]}">błąd</span>
+                </div>
+                <div class="pole" th:classappend="${#fields.hasErrors('telefon')} ? 'z-bledem'">
+                    <label for="telefon">Telefon (9 cyfr)</label>
+                    <input id="telefon" type="tel" th:field="*{telefon}" placeholder="600100200">
+                    <span class="blad" th:if="${#fields.hasErrors('telefon')}" th:text="${#fields.errors('telefon')[0]}">błąd</span>
+                </div>
+            </div>
+
+            <h2 style="margin-top:1.75rem">Wizyta</h2>
+            <div class="siatka">
+                <div class="pole" th:classappend="${#fields.hasErrors('data')} ? 'z-bledem'">
+                    <label for="data">Data</label>
+                    <input id="data" type="date" th:field="*{data}">
+                    <span class="blad" th:if="${#fields.hasErrors('data')}" th:text="${#fields.errors('data')[0]}">błąd</span>
+                </div>
+                <div class="pole" th:classappend="${#fields.hasErrors('godzina')} ? 'z-bledem'">
+                    <label for="godzina">Godzina</label>
+                    <input id="godzina" type="time" th:field="*{godzina}">
+                    <span class="blad" th:if="${#fields.hasErrors('godzina')}" th:text="${#fields.errors('godzina')[0]}">błąd</span>
+                </div>
+                <div class="pole szerokie" th:classappend="${#fields.hasErrors('zabieg')} ? 'z-bledem'">
+                    <label for="zabieg">Zabieg</label>
+                    <input id="zabieg" type="text" th:field="*{zabieg}" placeholder="np. Przegląd kontrolny">
+                    <span class="blad" th:if="${#fields.hasErrors('zabieg')}" th:text="${#fields.errors('zabieg')[0]}">błąd</span>
+                </div>
+                <div class="pole" th:classappend="${#fields.hasErrors('dentystaId')} ? 'z-bledem'">
+                    <label for="dentystaId">Dentysta</label>
+                    <select id="dentystaId" th:field="*{dentystaId}">
+                        <option value="">– wybierz –</option>
+                        <option th:each="d : ${dentysci}" th:value="${d.id}" th:text="|${d.pelneImie} – ${d.specjalizacja}|">dentysta</option>
+                    </select>
+                    <span class="blad" th:if="${#fields.hasErrors('dentystaId')}" th:text="${#fields.errors('dentystaId')[0]}">błąd</span>
+                </div>
+                <div class="pole" th:classappend="${#fields.hasErrors('status')} ? 'z-bledem'">
+                    <label for="status">Status</label>
+                    <select id="status" th:field="*{status}">
+                        <option th:each="s : ${statusy}" th:value="${s}" th:text="${s.etykieta}">status</option>
+                    </select>
+                    <span class="blad" th:if="${#fields.hasErrors('status')}" th:text="${#fields.errors('status')[0]}">błąd</span>
+                </div>
+            </div>
+
+            <div class="przyciski">
+                <button type="submit">Zapisz wizytę</button>
+                <a class="przycisk drugi" th:href="${id == null} ? @{/wizyty} : @{/wizyty/{id}(id=${id})}">Anuluj</a>
+            </div>
+        </form>
+    </div>
 </main>
 </body>
 </html>

@@ -3,18 +3,25 @@
 <head><title>Dentyści – DentaCare</title></head>
 <body>
 <main>
-    <h1>Dentyści</h1>
-    <table>
-        <thead><tr><th>Imię i nazwisko</th><th>Specjalizacja</th><th>Gabinet</th><th></th></tr></thead>
-        <tbody>
-        <tr th:each="d : ${dentysci}">
-            <td th:text="${d.pelneImie}">dentysta</td>
-            <td th:text="${d.specjalizacja}">specjalizacja</td>
-            <td th:text="${d.gabinet}">101</td>
-            <td><a th:href="@{/dentysci/{id}(id=${d.id})}">Wizyty</a></td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="naglowek-strony">
+        <div>
+            <h1>Dentyści</h1>
+            <p class="podtytul">Lekarze przyjmujący w przychodni</p>
+        </div>
+    </div>
+    <div class="kafelki">
+        <div class="kafelek" th:each="d : ${dentysci}">
+            <div class="osoba">
+                <span class="awatar" th:text="${d.inicjaly}">AN</span>
+                <div>
+                    <div class="nazwa" th:text="${d.pelneImie}">dentysta</div>
+                    <div class="opis" th:text="${d.specjalizacja}">specjalizacja</div>
+                </div>
+            </div>
+            <div class="opis" th:text="|Gabinet ${d.gabinet}|">Gabinet 101</div>
+            <a class="przycisk drugi" th:href="@{/dentysci/{id}(id=${d.id})}">Terminarz →</a>
+        </div>
+    </div>
 </main>
 </body>
 </html>
