@@ -43,6 +43,13 @@ public class WizytaService {
         return Strona.z(wynik, strona, ROZMIAR_STRONY);
     }
 
+    /** Wszystkie wizyty pasujące do frazy (bez stronicowania), posortowane według terminu – dla API. */
+    public List<Wizyta> wszystkie(String fraza) {
+        return wizyty.szukaj(fraza, null, null).stream()
+                .sorted(Sortowanie.TERMIN.komparator())
+                .toList();
+    }
+
     public Optional<Wizyta> znajdz(Long id) {
         return wizyty.znajdz(id);
     }

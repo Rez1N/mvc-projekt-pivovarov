@@ -110,6 +110,8 @@ Adres aplikacji: <http://localhost:8080/dentacare/>
 |-------|--------|------|
 | `/dentacare/` | GET | strona główna |
 | `/dentacare/start` | GET / POST | servlet startowy (formularz i powitanie) |
+| `/dentacare/info` | GET | servlet informacyjny: serwer, żądanie, sesja (licznik odwiedzin w atrybucie sesji), dane aplikacji |
+| `/dentacare/cykl-zycia` | GET | servlet demonstrujący cykl życia `init()` → `service()` → `destroy()` |
 | `/dentacare/wizyty` | GET | lista wizyt z wyszukiwaniem (`q`) i filtrami (`dentystaId`, `status`) |
 | `/dentacare/wizyty/szczegoly?id=N` | GET | szczegóły wizyty |
 | `/dentacare/wizyty/nowa` | GET / POST | formularz nowej wizyty / zapis |
@@ -126,8 +128,10 @@ wspólny nagłówek i stopka – w `WEB-INF/views/fragmenty/` (dyrektywa `<%@ in
 Dane przechowywane są w pamięci (repozytoria tworzone przez `AplikacjaListener`);
 po uruchomieniu dostępne są przykładowi dentyści i wizyty.
 
-Cykl życia servletu (`init()` / `destroy()`) jest logowany przez `WizytaServlet`
-do logów Tomcata (`logs/localhost.<data>.log`).
+Cykl życia servletu pokazuje `CyklZyciaServlet` (`/cykl-zycia`): `init()` wywoływane raz przy starcie
+(`loadOnStartup = 1`), licznik żądań wspólny dla jednej instancji, `destroy()` przy zatrzymaniu serwera.
+Wszystkie etapy (a także `init()` / `destroy()` w `WizytaServlet`) trafiają do logów Tomcata
+(`logs/localhost.<data>.log`).
 
 ## Część II – Spring Boot + Thymeleaf
 
@@ -155,6 +159,7 @@ Adres aplikacji: <http://localhost:8080/>
 | `/wizyty/{id}/usun` | POST | `usun()` | usunięcie wizyty |
 | `/dentysci` | GET | `DentystaController.lista()` | lista dentystów |
 | `/dentysci/{id}` | GET | `DentystaController.szczegoly()` | dentysta i jego wizyty (relacja 1:N) |
+| `/api/wizyty` | GET | `WizytaApiController.lista()` (`@RestController`) | lista wizyt w formacie JSON, opcjonalnie `?q=` |
 
 Pakiety części II: `controller` (kontrolery Spring MVC), `service` (logika, wstrzykiwanie przez konstruktor),
 `repository` (dane w pamięci, beany `@Repository`), `model` (klasy przeniesione z części I),
@@ -184,6 +189,7 @@ mvn test
   wyszukiwanie z sortowaniem i stronicowaniem); stały zegar zamiast bieżącej daty,
 - `WizytaControllerTest` – testy kontrolera przez MockMvc (lista, wyszukiwanie, błędy formularza,
   PRG z komunikatem flash, strona 404),
+- `WizytaApiControllerTest` – endpoint REST `/api/wizyty` (odpowiedź JSON, filtrowanie parametrem `q`),
 - `DentacareApplicationTests` – uruchomienie kontekstu Springa.
 
 ## Etapy (tagi Git)
@@ -199,4 +205,4 @@ mvn test
 | `etap-07` | warstwy controller/service/repository/model, DI przez konstruktor, układ Thymeleaf |
 | `etap-08` | CRUD, Bean Validation, PRG, wyszukiwanie, sortowanie, stronicowanie |
 | `etap-09` | strony błędów, `@ControllerAdvice`, testy, README |
-| `v1.0-final` | wersja końcowa: nowy wygląd, dokumentacja i zrzuty ekranu |
+| `v1.0-final` | wersja końcowa: nowy wygląd, servlety `/info` i `/cykl-zycia`, `@RestController`, Docker, dokumentacja i zrzuty ekranu |

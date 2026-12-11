@@ -24,5 +24,7 @@
         <p>Pierwszy servlet projektu: obsługa żądań GET i POST.</p>
     </a>
 </section>
-<p class="male">Wersja Servlet + JSP + JSTL</p>
+<p class="male">Wersja Servlet + JSP + JSTL &middot;
+    <a href="<c:url value='/info'/>">Informacje o aplikacji</a> &middot;
+    <a href="<c:url value='/cykl-zycia'/>">Cykl życia servletu</a></p>
 <%@ include file="/WEB-INF/views/fragmenty/stopka.jspf" %>
