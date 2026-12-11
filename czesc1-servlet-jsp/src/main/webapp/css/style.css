@@ -23,3 +23,7 @@ th { background: #eef3f7; }
 .filtr input, .filtr select { width: auto; }
 dl { display: grid; grid-template-columns: 12rem 1fr; gap: 0.4rem 1rem; }
 dt { font-weight: 600; }
+.status { padding: 0.15rem 0.5rem; border-radius: 10px; font-size: 0.85rem; }
+.status.plan { background: #e0f0fb; color: #0b6e8a; }
+.status.koniec { background: #e3f4e8; color: #2e7d32; }
+.status.odwolana { background: #fde7ea; color: #b00020; }

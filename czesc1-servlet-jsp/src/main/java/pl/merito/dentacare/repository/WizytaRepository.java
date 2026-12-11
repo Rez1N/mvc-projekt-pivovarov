@@ -1,9 +1,11 @@
 package pl.merito.dentacare.repository;
 
+import pl.merito.dentacare.model.StatusWizyty;
 import pl.merito.dentacare.model.Wizyta;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -31,6 +33,10 @@ public class WizytaRepository {
         return Optional.ofNullable(id == null ? null : dane.get(id));
     }
 
+    public boolean usun(Long id) {
+        return id != null && dane.remove(id) != null;
+    }
+
     public List<Wizyta> wszystkie() {
         return dane.values().stream().sorted(WG_TERMINU).toList();
     }
@@ -39,6 +45,25 @@ public class WizytaRepository {
     public List<Wizyta> dlaDentysty(Long dentystaId) {
         return dane.values().stream()
                 .filter(w -> w.getDentysta() != null && w.getDentysta().getId().equals(dentystaId))
+                .sorted(WG_TERMINU)
+                .toList();
+    }
+
+    /**
+     * Wyszukiwanie z filtrami. Pusty filtr (null lub pusty tekst) jest pomijany.
+     *
+     * @param fraza      fragment imienia lub nazwiska pacjenta albo nazwy zabiegu
+     * @param dentystaId tylko wizyty wskazanego dentysty
+     * @param status     tylko wizyty o wskazanym statusie
+     */
+    public List<Wizyta> szukaj(String fraza, Long dentystaId, StatusWizyty status) {
+        String f = fraza == null ? "" : fraza.trim().toLowerCase(Locale.ROOT);
+        return dane.values().stream()
+                .filter(w -> f.isEmpty()
+                        || w.getPacjent().toLowerCase(Locale.ROOT).contains(f)
+                        || w.getZabieg().toLowerCase(Locale.ROOT).contains(f))
+                .filter(w -> dentystaId == null || w.getDentysta().getId().equals(dentystaId))
+                .filter(w -> status == null || w.getStatus() == status)
                 .sorted(WG_TERMINU)
                 .toList();
     }

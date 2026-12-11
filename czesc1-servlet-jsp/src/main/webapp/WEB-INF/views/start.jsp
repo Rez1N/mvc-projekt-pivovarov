@@ -3,7 +3,7 @@
 <%-- requestScope.czas ustawia StartServlet przed forwardem --%>
 <p>Servlet działa. Żądanie obsłużono o ${requestScope.czas}.</p>
 
-<form method="post" action="${pageContext.request.contextPath}/start">
+<form method="post" action="<c:url value='/start'/>">
     <label for="imie">Twoje imię</label>
     <input id="imie" type="text" name="imie">
     <button type="submit">Wyślij (POST)</button>

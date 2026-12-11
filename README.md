@@ -34,20 +34,25 @@ Można też uruchomić projekt z IntelliJ IDEA (konfiguracja *Tomcat Server → 
 
 Adres aplikacji: <http://localhost:8080/dentacare/>
 
-| Adres | Opis |
-|-------|------|
-| `/dentacare/` | strona powitalna |
-| `/dentacare/start` | servlet startowy (GET – formularz, POST – powitanie) |
-| `/dentacare/rejestracja` | formularz rejestracji na wizytę z walidacją (forward przy błędach) |
-| `/dentacare/potwierdzenie` | potwierdzenie rejestracji (cel redirect po poprawnym POST) |
-| `/dentacare/wizyty` | lista wizyt; `?id=N` – szczegóły wizyty |
-| `/dentacare/dentysci` | lista dentystów; `?id=N` – dentysta i jego wizyty (relacja 1:N) |
+| Adres | Metoda | Opis |
+|-------|--------|------|
+| `/dentacare/` | GET | strona główna |
+| `/dentacare/start` | GET / POST | servlet startowy (formularz i powitanie) |
+| `/dentacare/wizyty` | GET | lista wizyt z wyszukiwaniem (`q`) i filtrami (`dentystaId`, `status`) |
+| `/dentacare/wizyty/szczegoly?id=N` | GET | szczegóły wizyty |
+| `/dentacare/wizyty/nowa` | GET / POST | formularz nowej wizyty / zapis |
+| `/dentacare/wizyty/edytuj?id=N` | GET / POST | edycja wizyty / zapis zmian |
+| `/dentacare/wizyty/usun` | POST | usunięcie wizyty |
+| `/dentacare/dentysci` | GET | lista dentystów; `?id=N` – dentysta i jego wizyty (relacja 1:N) |
 
-Widoki znajdują się w `src/main/webapp/WEB-INF/views/` (JSP + Expression Language),
+Po poprawnym zapisie stosowany jest wzorzec Post/Redirect/Get, przy błędach walidacji
+formularz wyświetla się ponownie z wpisanymi danymi i komunikatami.
+
+Widoki znajdują się w `src/main/webapp/WEB-INF/views/` (JSP + Expression Language + JSTL, bez skryptletów),
 wspólny nagłówek i stopka – w `WEB-INF/views/fragmenty/` (dyrektywa `<%@ include %>`).
 
 Dane przechowywane są w pamięci (repozytoria tworzone przez `AplikacjaListener`);
 po uruchomieniu dostępne są przykładowi dentyści i wizyty.
 
-Cykl życia servletu (`init()` / `destroy()`) jest logowany przez `RejestracjaServlet`
+Cykl życia servletu (`init()` / `destroy()`) jest logowany przez `WizytaServlet`
 do logów Tomcata (`logs/localhost.<data>.log`).

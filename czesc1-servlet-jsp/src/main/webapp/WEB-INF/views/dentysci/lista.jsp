@@ -1,4 +1,3 @@
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ include file="/WEB-INF/views/fragmenty/naglowek.jspf" %>
 <h1>Dentyści</h1>
 <table>
@@ -7,11 +6,12 @@
     </thead>
     <tbody>
     <c:forEach var="d" items="${dentysci}">
+        <c:url var="dentystaUrl" value="/dentysci"><c:param name="id" value="${d.id}"/></c:url>
         <tr>
-            <td>${d.pelneImie}</td>
-            <td>${d.specjalizacja}</td>
+            <td><c:out value="${d.pelneImie}"/></td>
+            <td><c:out value="${d.specjalizacja}"/></td>
             <td>${d.gabinet}</td>
-            <td><a href="${pageContext.request.contextPath}/dentysci?id=${d.id}">Wizyty</a></td>
+            <td><a href="${dentystaUrl}">Wizyty</a></td>
         </tr>
     </c:forEach>
     </tbody>
