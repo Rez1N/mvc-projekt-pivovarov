@@ -15,11 +15,18 @@ mvc-projekt-pivovarov/
 └── README.md
 ```
 
+## Funkcje
+
+- lista wizyt z wyszukiwaniem po pacjencie/zabiegu oraz filtrami dentysty i statusu,
+- dodawanie, edycja, podgląd i usuwanie wizyt (pełny CRUD) z walidacją formularza,
+- lista dentystów i terminarz każdego dentysty (relacja Dentysta 1:N Wizyta),
+- w części II dodatkowo: sortowanie i stronicowanie, komunikaty flash, strony błędów 404/500, testy.
+
 ## Wymagania
 
 - JDK 21
-- Apache Maven 3.9+
-- Apache Tomcat 10.1+ (część I)
+- Apache Maven 3.9+ (w części II można użyć dołączonego Maven Wrappera)
+- Apache Tomcat 10.1+ (tylko część I)
 
 ## Część I – Servlet + JSP
 
@@ -93,3 +100,38 @@ oraz reguły biznesowe w `WizytaService.sprawdzReguly()` (godziny pracy przychod
 wizyty nie z przeszłości). Po zapisie – Post/Redirect/Get z komunikatem flash.
 
 Rozszerzenia: sortowanie i stronicowanie listy wizyt (5 na stronę). Wspólny układ stron: `templates/fragmenty/uklad.html`.
+
+### Obsługa błędów
+
+`GlobalnaObslugaBledow` (`@ControllerAdvice`) zamienia wyjątki na strony w układzie aplikacji:
+brak wizyty/dentysty, nieistniejący adres i niepoprawne id → `bledy/404.html` (status 404),
+każdy inny wyjątek → `bledy/500.html` (status 500, szczegóły tylko w logu).
+Szablony `templates/error/404.html` i `error/500.html` obsługują błędy spoza kontrolerów.
+
+### Testy
+
+```bash
+cd czesc2-spring-boot
+mvn test
+```
+
+- `WizytaServiceTest` – testy jednostkowe serwisu (reguły walidacji, zapis i edycja, usuwanie,
+  wyszukiwanie z sortowaniem i stronicowaniem); stały zegar zamiast bieżącej daty,
+- `WizytaControllerTest` – testy kontrolera przez MockMvc (lista, wyszukiwanie, błędy formularza,
+  PRG z komunikatem flash, strona 404),
+- `DentacareApplicationTests` – uruchomienie kontekstu Springa.
+
+## Etapy (tagi Git)
+
+| Tag | Zakres |
+|-----|--------|
+| `etap-01` | projekt war, pierwszy servlet `@WebServlet` (doGet/doPost) |
+| `etap-02` | formularz, walidacja po stronie serwera, redirect/forward, cykl życia servletu |
+| `etap-03` | widoki JSP, EL, wspólny nagłówek i stopka |
+| `etap-04` | model, repozytoria w pamięci, servlety-kontrolery, relacja 1:N |
+| `etap-05` | JSTL, pełny CRUD, wyszukiwanie – koniec części I |
+| `etap-06` | projekt Spring Boot, pierwszy `@Controller` i widok Thymeleaf |
+| `etap-07` | warstwy controller/service/repository/model, DI przez konstruktor, układ Thymeleaf |
+| `etap-08` | CRUD, Bean Validation, PRG, wyszukiwanie, sortowanie, stronicowanie |
+| `etap-09` | strony błędów, `@ControllerAdvice`, testy, README |
+| `v1.0-final` | wersja końcowa z dokumentacją |

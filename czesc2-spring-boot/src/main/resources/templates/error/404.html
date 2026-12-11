@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Strona używana przez mechanizm błędów Spring Boot (/error), gdy wyjątek nie przeszedł przez kontroler. -->
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmenty/uklad :: uklad(~{::title}, ~{::main})}">
+<head><title>Nie znaleziono – DentaCare</title></head>
+<body>
+<main>
+    <h1>404 – nie znaleziono</h1>
+    <p>Strona o tym adresie nie istnieje.</p>
+    <p>Adres: <code th:text="${path}">/</code></p>
+    <p><a class="przycisk" th:href="@{/wizyty}">Lista wizyt</a> <a class="przycisk drugi" th:href="@{/}">Strona główna</a></p>
+</main>
+</body>
+</html>

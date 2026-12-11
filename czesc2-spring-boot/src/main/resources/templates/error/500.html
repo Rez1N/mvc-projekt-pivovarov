@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- Strona używana przez mechanizm błędów Spring Boot (/error), gdy wyjątek nie przeszedł przez kontroler. -->
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmenty/uklad :: uklad(~{::title}, ~{::main})}">
+<head><title>Błąd serwera – DentaCare</title></head>
+<body>
+<main>
+    <h1>500 – wystąpił błąd</h1>
+    <p>Nie udało się obsłużyć żądania. Spróbuj ponownie za chwilę albo wróć na stronę główną.</p>
+    <p><a class="przycisk" th:href="@{/}">Strona główna</a></p>
+</main>
+</body>
+</html>
