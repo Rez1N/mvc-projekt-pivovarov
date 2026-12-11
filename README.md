@@ -40,9 +40,14 @@ Adres aplikacji: <http://localhost:8080/dentacare/>
 | `/dentacare/start` | servlet startowy (GET – formularz, POST – powitanie) |
 | `/dentacare/rejestracja` | formularz rejestracji na wizytę z walidacją (forward przy błędach) |
 | `/dentacare/potwierdzenie` | potwierdzenie rejestracji (cel redirect po poprawnym POST) |
+| `/dentacare/wizyty` | lista wizyt; `?id=N` – szczegóły wizyty |
+| `/dentacare/dentysci` | lista dentystów; `?id=N` – dentysta i jego wizyty (relacja 1:N) |
 
 Widoki znajdują się w `src/main/webapp/WEB-INF/views/` (JSP + Expression Language),
 wspólny nagłówek i stopka – w `WEB-INF/views/fragmenty/` (dyrektywa `<%@ include %>`).
+
+Dane przechowywane są w pamięci (repozytoria tworzone przez `AplikacjaListener`);
+po uruchomieniu dostępne są przykładowi dentyści i wizyty.
 
 Cykl życia servletu (`init()` / `destroy()`) jest logowany przez `RejestracjaServlet`
 do logów Tomcata (`logs/localhost.<data>.log`).
