@@ -11,7 +11,8 @@ Projekt zaliczeniowy z przedmiotu **Programowanie aplikacji internetowych MVC** 
 mvc-projekt-pivovarov/
 ├── czesc1-servlet-jsp/   projekt Maven (war) – Servlet + JSP + JSTL, Tomcat
 ├── czesc2-spring-boot/   projekt Spring Boot + Thymeleaf (od etapu 6)
-├── docs/                 dokumentacja i zrzuty ekranu
+├── docs/                 dokumentacja (DOCX + PDF) i zrzuty ekranu – w wersji końcowej
+├── .gitignore
 └── README.md
 ```
 
@@ -37,7 +38,7 @@ mvn clean package
 
 Powstaje plik `target/dentacare.war`. Należy go skopiować do katalogu `webapps/` serwera Tomcat
 i uruchomić serwer (`bin/startup.bat` lub `bin/startup.sh`).
-Można też uruchomić projekt z IntelliJ IDEA (konfiguracja *Tomcat Server → Local*, artefakt `dentacare:war`).
+Można też uruchomić projekt z IntelliJ IDEA (konfiguracja *Tomcat Server → Local*, artefakt `dentacare-servlet:war`).
 
 Adres aplikacji: <http://localhost:8080/dentacare/>
 
@@ -66,8 +67,8 @@ do logów Tomcata (`logs/localhost.<data>.log`).
 
 ## Część II – Spring Boot + Thymeleaf
 
-Projekt wygenerowany w [start.spring.io](https://start.spring.io) (Maven, Java 21, Spring Boot 3.5,
-startery: Spring Web, Thymeleaf, Validation, DevTools).
+Projekt wygenerowany w [start.spring.io](https://start.spring.io) (Maven, Java 21,
+startery: Spring Web, Thymeleaf, Validation, DevTools); wersja Spring Boot ustawiona na 3.5.16.
 
 ```bash
 cd czesc2-spring-boot
@@ -134,4 +135,4 @@ mvn test
 | `etap-07` | warstwy controller/service/repository/model, DI przez konstruktor, układ Thymeleaf |
 | `etap-08` | CRUD, Bean Validation, PRG, wyszukiwanie, sortowanie, stronicowanie |
 | `etap-09` | strony błędów, `@ControllerAdvice`, testy, README |
-| `v1.0-final` | wersja końcowa z dokumentacją |
+| `v1.0-final` | wersja końcowa z dokumentacją (w przygotowaniu) |
