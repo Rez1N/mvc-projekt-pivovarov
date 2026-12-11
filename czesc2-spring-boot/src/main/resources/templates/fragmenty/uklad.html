@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Wspólny układ wszystkich stron: nagłówek z menu, komunikat flash, treść i stopka.
+     Widok podmienia cały <html> na ten układ i przekazuje swój <title> oraz <main>:
+     <html th:replace="~{fragmenty/uklad :: uklad(~{::title}, ~{::main})}"> -->
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" th:fragment="uklad(tytul, tresc)">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${tytul}">DentaCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="logo" th:href="@{/}">DentaCare</a>
+    <nav>
+        <a th:href="@{/wizyty}">Wizyty</a>
+        <a th:href="@{/wizyty/nowa}">Nowa wizyta</a>
+        <a th:href="@{/dentysci}">Dentyści</a>
+    </nav>
+</header>
+<div class="tresc">
+    <div th:if="${komunikat}" class="komunikat" th:text="${komunikat}">komunikat</div>
+    <main th:replace="${tresc}">treść strony</main>
+</div>
+<footer>DentaCare &middot; Danylo Pivovarov (165110) &middot; Programowanie aplikacji internetowych MVC</footer>
+</body>
+</html>

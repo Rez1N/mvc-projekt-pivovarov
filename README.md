@@ -76,3 +76,11 @@ Adres aplikacji: <http://localhost:8080/>
 | Adres | Metoda | Kontroler | Opis |
 |-------|--------|-----------|------|
 | `/` | GET | `StronaGlownaController.stronaGlowna()` | strona główna |
+| `/wizyty` | GET | `WizytaController.lista()` | lista wizyt z wyszukiwaniem (`q`, `dentystaId`, `status`) |
+| `/wizyty/{id}` | GET | `WizytaController.szczegoly()` | szczegóły wizyty |
+| `/dentysci` | GET | `DentystaController.lista()` | lista dentystów |
+| `/dentysci/{id}` | GET | `DentystaController.szczegoly()` | dentysta i jego wizyty (relacja 1:N) |
+
+Pakiety części II: `controller` (kontrolery Spring MVC), `service` (logika, wstrzykiwanie przez konstruktor),
+`repository` (dane w pamięci, beany `@Repository`), `model` (klasy przeniesione z części I),
+`config` (dane startowe). Wspólny układ stron: `templates/fragmenty/uklad.html`.

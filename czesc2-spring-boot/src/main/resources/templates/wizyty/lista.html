@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmenty/uklad :: uklad(~{::title}, ~{::main})}">
+<head><title>Wizyty – DentaCare</title></head>
+<body>
+<main>
+    <h1>Wizyty</h1>
+
+    <form class="filtr" method="get" th:action="@{/wizyty}">
+        <div>
+            <label for="q">Pacjent lub zabieg</label>
+            <input id="q" type="text" name="q" th:value="${param.q}" placeholder="np. Kowalski">
+        </div>
+        <div>
+            <label for="dentystaId">Dentysta</label>
+            <select id="dentystaId" name="dentystaId">
+                <option value="">wszyscy</option>
+                <option th:each="d : ${dentysci}" th:value="${d.id}" th:text="${d.pelneImie}"
+                        th:selected="${param.dentystaId != null and #strings.equals(param.dentystaId, d.id)}">dentysta</option>
+            </select>
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="">wszystkie</option>
+                <option th:each="s : ${statusy}" th:value="${s}" th:text="${s.etykieta}"
+                        th:selected="${param.status != null and #strings.equals(param.status, s.name())}">status</option>
+            </select>
+        </div>
+        <div>
+            <button type="submit">Szukaj</button>
+            <a class="przycisk drugi" th:href="@{/wizyty}">Wyczyść</a>
+        </div>
+    </form>
+
+    <p th:if="${#lists.isEmpty(wizyty)}">Brak wizyt spełniających kryteria wyszukiwania.</p>
+    <table th:unless="${#lists.isEmpty(wizyty)}">
+        <thead>
+        <tr><th>Data</th><th>Godzina</th><th>Pacjent</th><th>Zabieg</th><th>Dentysta</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="w : ${wizyty}">
+            <td th:text="${w.data}">data</td>
+            <td th:text="${w.godzina}">godzina</td>
+            <td th:text="${w.pacjent}">pacjent</td>
+            <td th:text="${w.zabieg}">zabieg</td>
+            <td th:text="${w.dentysta.pelneImie}">dentysta</td>
+            <td><span class="status" th:classappend="${w.status.name() == 'ZAPLANOWANA'} ? 'plan' : (${w.status.name() == 'ZAKONCZONA'} ? 'koniec' : 'odwolana')"
+                      th:text="${w.status.etykieta}">status</span></td>
+            <td><a th:href="@{/wizyty/{id}(id=${w.id})}">Szczegóły</a></td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:unless="${#lists.isEmpty(wizyty)}">Liczba wizyt: <span th:text="${#lists.size(wizyty)}">0</span></p>
+
+    <p><a class="przycisk" th:href="@{/wizyty/nowa}">Dodaj wizytę</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmenty/uklad :: uklad(~{::title}, ~{::main})}">
+<head><title>Dentyści – DentaCare</title></head>
+<body>
+<main>
+    <h1>Dentyści</h1>
+    <table>
+        <thead><tr><th>Imię i nazwisko</th><th>Specjalizacja</th><th>Gabinet</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="d : ${dentysci}">
+            <td th:text="${d.pelneImie}">dentysta</td>
+            <td th:text="${d.specjalizacja}">specjalizacja</td>
+            <td th:text="${d.gabinet}">101</td>
+            <td><a th:href="@{/dentysci/{id}(id=${d.id})}">Wizyty</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

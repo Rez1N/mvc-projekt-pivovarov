@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmenty/uklad :: uklad(~{::title}, ~{::main})}">
+<head><title>Dentysta – DentaCare</title></head>
+<body>
+<main>
+    <h1 th:text="${dentysta.pelneImie}">dentysta</h1>
+    <dl>
+        <dt>Specjalizacja</dt><dd th:text="${dentysta.specjalizacja}">specjalizacja</dd>
+        <dt>Gabinet</dt><dd th:text="${dentysta.gabinet}">101</dd>
+    </dl>
+    <h2>Wizyty dentysty</h2>
+    <p th:if="${#lists.isEmpty(wizyty)}">Dentysta nie ma jeszcze żadnych wizyt.</p>
+    <table th:unless="${#lists.isEmpty(wizyty)}">
+        <thead><tr><th>Data</th><th>Godzina</th><th>Pacjent</th><th>Zabieg</th><th>Status</th></tr></thead>
+        <tbody>
+        <tr th:each="w : ${wizyty}">
+            <td th:text="${w.data}">data</td>
+            <td th:text="${w.godzina}">godzina</td>
+            <td><a th:href="@{/wizyty/{id}(id=${w.id})}" th:text="${w.pacjent}">pacjent</a></td>
+            <td th:text="${w.zabieg}">zabieg</td>
+            <td th:text="${w.status.etykieta}">status</td>
+        </tr>
+        </tbody>
+    </table>
+    <p><a class="przycisk drugi" th:href="@{/dentysci}">Wróć do listy</a></p>
+</main>
+</body>
+</html>

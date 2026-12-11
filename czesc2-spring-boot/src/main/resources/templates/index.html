@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<html lang="pl" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>DentaCare</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmenty/uklad :: uklad(~{::title}, ~{::main})}">
+<head><title>DentaCare</title></head>
 <body>
-<header>
-    <a class="logo" th:href="@{/}">DentaCare</a>
-</header>
 <main>
     <h1>DentaCare</h1>
     <p>System obsługi wizyt w przychodni stomatologicznej – wersja Spring Boot + Thymeleaf.</p>
     <p>Strona wygenerowana przez kontroler o <span th:text="${czas}">00:00</span>.</p>
+    <p>
+        <a class="przycisk" th:href="@{/wizyty}">Przeglądaj wizyty</a>
+        <a class="przycisk drugi" th:href="@{/dentysci}">Dentyści</a>
+    </p>
 </main>
-<footer>DentaCare &middot; Danylo Pivovarov (165110) &middot; Programowanie aplikacji internetowych MVC</footer>
 </body>
 </html>
