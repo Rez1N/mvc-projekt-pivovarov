@@ -38,3 +38,8 @@ Adres aplikacji: <http://localhost:8080/dentacare/>
 |-------|------|
 | `/dentacare/` | strona powitalna |
 | `/dentacare/start` | servlet startowy (GET – formularz, POST – powitanie) |
+| `/dentacare/rejestracja` | formularz rejestracji na wizytę z walidacją (forward przy błędach) |
+| `/dentacare/potwierdzenie` | potwierdzenie rejestracji (cel redirect po poprawnym POST) |
+
+Cykl życia servletu (`init()` / `destroy()`) jest logowany przez `RejestracjaServlet`
+do logów Tomcata (`logs/localhost.<data>.log`).
