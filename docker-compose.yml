@@ -1,0 +1,14 @@
+# Uruchomienie obu części jednocześnie: docker compose up --build
+#   część I  (Servlet + JSP):    http://localhost:8081/dentacare/
+#   część II (Spring Boot):      http://localhost:8080/
+services:
+  czesc1:
+    build: ./czesc1-servlet-jsp
+    container_name: dentacare-czesc1
+    ports:
+      - "8081:8080"
+  czesc2:
+    build: ./czesc2-spring-boot
+    container_name: dentacare-czesc2
+    ports:
+      - "8080:8080"
