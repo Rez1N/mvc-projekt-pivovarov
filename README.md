@@ -56,3 +56,23 @@ po uruchomieniu dostępne są przykładowi dentyści i wizyty.
 
 Cykl życia servletu (`init()` / `destroy()`) jest logowany przez `WizytaServlet`
 do logów Tomcata (`logs/localhost.<data>.log`).
+
+## Część II – Spring Boot + Thymeleaf
+
+Projekt wygenerowany w [start.spring.io](https://start.spring.io) (Maven, Java 21, Spring Boot 3.5,
+startery: Spring Web, Thymeleaf, Validation, DevTools).
+
+```bash
+cd czesc2-spring-boot
+mvn spring-boot:run
+```
+
+Zamiast `mvn` można użyć dołączonego Maven Wrappera: `./mvnw spring-boot:run` (Linux/macOS)
+lub `mvnw.cmd spring-boot:run` (Windows).
+
+Adres aplikacji: <http://localhost:8080/>
+(część I i część II domyślnie używają portu 8080 – uruchamiaj je pojedynczo).
+
+| Adres | Metoda | Kontroler | Opis |
+|-------|--------|-----------|------|
+| `/` | GET | `StronaGlownaController.stronaGlowna()` | strona główna |
