@@ -76,11 +76,20 @@ Adres aplikacji: <http://localhost:8080/>
 | Adres | Metoda | Kontroler | Opis |
 |-------|--------|-----------|------|
 | `/` | GET | `StronaGlownaController.stronaGlowna()` | strona główna |
-| `/wizyty` | GET | `WizytaController.lista()` | lista wizyt z wyszukiwaniem (`q`, `dentystaId`, `status`) |
+| `/wizyty` | GET | `WizytaController.lista()` | lista wizyt: wyszukiwanie (`q`, `dentystaId`, `status`), sortowanie (`sort`), stronicowanie (`strona`) |
 | `/wizyty/{id}` | GET | `WizytaController.szczegoly()` | szczegóły wizyty |
+| `/wizyty/nowa` | GET / POST | `nowa()` / `dodaj()` | formularz nowej wizyty / zapis |
+| `/wizyty/{id}/edytuj` | GET / POST | `edytuj()` / `zapiszZmiany()` | edycja wizyty / zapis zmian |
+| `/wizyty/{id}/usun` | POST | `usun()` | usunięcie wizyty |
 | `/dentysci` | GET | `DentystaController.lista()` | lista dentystów |
 | `/dentysci/{id}` | GET | `DentystaController.szczegoly()` | dentysta i jego wizyty (relacja 1:N) |
 
 Pakiety części II: `controller` (kontrolery Spring MVC), `service` (logika, wstrzykiwanie przez konstruktor),
 `repository` (dane w pamięci, beany `@Repository`), `model` (klasy przeniesione z części I),
-`config` (dane startowe). Wspólny układ stron: `templates/fragmenty/uklad.html`.
+`config` (dane startowe, zegar).
+
+Walidacja: adnotacje Bean Validation w `WizytaForm` (`@NotBlank`, `@Size`, `@Pattern`, `@NotNull`)
+oraz reguły biznesowe w `WizytaService.sprawdzReguly()` (godziny pracy przychodni, data zaplanowanej
+wizyty nie z przeszłości). Po zapisie – Post/Redirect/Get z komunikatem flash.
+
+Rozszerzenia: sortowanie i stronicowanie listy wizyt (5 na stronę). Wspólny układ stron: `templates/fragmenty/uklad.html`.

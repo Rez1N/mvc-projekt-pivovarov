@@ -27,18 +27,24 @@
             </select>
         </div>
         <div>
+            <label for="sort">Sortuj wg</label>
+            <select id="sort" name="sort">
+                <option th:each="o : ${sortowania}" th:value="${o}" th:text="${o.etykieta}" th:selected="${o == sort}">termin</option>
+            </select>
+        </div>
+        <div>
             <button type="submit">Szukaj</button>
             <a class="przycisk drugi" th:href="@{/wizyty}">Wyczyść</a>
         </div>
     </form>
 
-    <p th:if="${#lists.isEmpty(wizyty)}">Brak wizyt spełniających kryteria wyszukiwania.</p>
-    <table th:unless="${#lists.isEmpty(wizyty)}">
+    <p th:if="${#lists.isEmpty(strona.elementy)}">Brak wizyt spełniających kryteria wyszukiwania.</p>
+    <table th:unless="${#lists.isEmpty(strona.elementy)}">
         <thead>
         <tr><th>Data</th><th>Godzina</th><th>Pacjent</th><th>Zabieg</th><th>Dentysta</th><th>Status</th><th></th></tr>
         </thead>
         <tbody>
-        <tr th:each="w : ${wizyty}">
+        <tr th:each="w : ${strona.elementy}">
             <td th:text="${w.data}">data</td>
             <td th:text="${w.godzina}">godzina</td>
             <td th:text="${w.pacjent}">pacjent</td>
@@ -50,7 +56,14 @@
         </tr>
         </tbody>
     </table>
-    <p th:unless="${#lists.isEmpty(wizyty)}">Liczba wizyt: <span th:text="${#lists.size(wizyty)}">0</span></p>
+    <!-- stronicowanie: linki zachowują bieżące filtry i sortowanie -->
+    <nav class="strony" th:unless="${#lists.isEmpty(strona.elementy)}">
+        <a th:if="${strona.poprzednia}"
+           th:href="@{/wizyty(q=${param.q}, dentystaId=${param.dentystaId}, status=${param.status}, sort=${sort}, strona=${strona.numer - 1})}">&laquo; Poprzednia</a>
+        <span th:text="|Strona ${strona.numer} z ${strona.liczbaStron} · wizyt: ${strona.wszystkich}|">Strona 1 z 1</span>
+        <a th:if="${strona.nastepna}"
+           th:href="@{/wizyty(q=${param.q}, dentystaId=${param.dentystaId}, status=${param.status}, sort=${sort}, strona=${strona.numer + 1})}">Następna &raquo;</a>
+    </nav>
 
     <p><a class="przycisk" th:href="@{/wizyty/nowa}">Dodaj wizytę</a></p>
 </main>

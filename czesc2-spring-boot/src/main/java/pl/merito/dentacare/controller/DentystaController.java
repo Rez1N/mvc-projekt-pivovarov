@@ -5,11 +5,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.server.ResponseStatusException;
 import pl.merito.dentacare.model.Dentysta;
+import pl.merito.dentacare.service.BrakDanychException;
 import pl.merito.dentacare.service.DentystaService;
-
-import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 /** Kontroler dentystów – lista oraz dentysta z jego wizytami (relacja 1:N). */
 @Controller
@@ -31,7 +29,7 @@ public class DentystaController {
     @GetMapping("/{id}")
     public String szczegoly(@PathVariable Long id, Model model) {
         Dentysta dentysta = dentystaService.znajdz(id)
-                .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Nie znaleziono dentysty o id " + id));
+                .orElseThrow(() -> new BrakDanychException("dentysty", id));
         model.addAttribute("dentysta", dentysta);
         model.addAttribute("wizyty", dentystaService.wizytyDentysty(id));
         return "dentysci/szczegoly";
